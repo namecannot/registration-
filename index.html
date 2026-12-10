@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>the internet crime complaint center</title>
+<meta name="claude:search" content="A two-step notice page for a football development program. A pop-up card shows an official acknowledgment; pressing Continue reveals the final participation notice. Blue gradient design, mobile friendly.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --ink:#f4f8ff; --muted:#c9dcff; --card:rgba(255,255,255,.12); --edge:rgba(255,255,255,.28);
+  --accent:#ffffff; --accent-ink:#0a2f8f;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:linear-gradient(160deg,#021a5c 0%,#0a3fc4 45%,#2b8cff 100%) fixed;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  overflow-x:hidden;
+}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(70px);z-index:0;pointer-events:none}
+body::before{width:60vmax;height:60vmax;left:-25vmax;top:-20vmax;background:rgba(90,170,255,.35)}
+body::after{width:50vmax;height:50vmax;right:-20vmax;bottom:-20vmax;background:rgba(0,40,140,.55)}
+
+.stage{position:relative;z-index:1;width:100%;max-width:560px}
+.card{
+  display:none;background:var(--card);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-radius:24px;padding:clamp(24px,6vw,40px);
+  box-shadow:0 24px 60px rgba(0,20,80,.45);
+}
+.card.show{display:block;animation:pop .55s cubic-bezier(.2,1.3,.4,1) both}
+.card.leave{display:block;animation:out .3s ease-in both}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(24px)}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:scale(.95) translateY(-12px)}}
+
+.badge{
+  width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
+  background:#fff;color:var(--accent-ink);font-size:28px;margin-bottom:18px;
+  box-shadow:0 8px 24px rgba(0,30,120,.4);
+}
+.kicker{margin:0 0 6px;font-size:.85rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+h1{margin:0 0 6px;font-size:clamp(1.35rem,5.2vw,1.8rem);line-height:1.2;font-weight:800}
+h2{margin:0 0 18px;font-size:clamp(1.1rem,4.4vw,1.35rem);font-weight:700;color:#fff}
+p{margin:0 0 14px;line-height:1.65;font-size:clamp(.95rem,3.6vw,1.02rem);color:var(--ink);max-width:62ch}
+p.muted{color:var(--muted)}
+.btn{
+  margin-top:10px;width:100%;padding:16px 20px;border:0;border-radius:14px;cursor:pointer;
+  font:inherit;font-weight:700;font-size:1rem;color:var(--accent-ink);background:var(--accent);
+  box-shadow:0 10px 26px rgba(0,25,110,.4);transition:transform .15s,box-shadow .15s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,25,110,.5)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid #9fd0ff;outline-offset:3px}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid var(--edge);box-shadow:none;margin-top:18px}
+.btn.ghost:hover{background:rgba(255,255,255,.14);box-shadow:none}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);transition:width .3s,background .3s}
+.dots i.on{width:26px;background:#fff}
+.done{display:flex;align-items:center;gap:10px;margin-top:6px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.14);font-weight:600;font-size:.95rem}
+@media (max-width:380px){body{padding:14px}.card{border-radius:20px}}
+@media (prefers-reduced-motion:reduce){.card.show,.card.leave{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+
+  <section class="card show" id="one" aria-labelledby="t1">
+    <p class="kicker">REFUND DISBURSEMENT - PAYMENT</p>
+    <h1 id="t1">ACKNOWLEDGMENT</h1>
+    <h2>Congratultions!</h2>
+    <p>We acknowledge receipt of your deposit of <strong>$19,000.</strong> Your payment has been recorded as received and is subject to the applicable verification ond confirmation procedures.</p>
+    <p>Thank you for completing this step of the process.</p>
+    <p>Please be advised that recent fluctuations in Bitcoin's market value may offect transaction processing. </p>
+    <p class="muted">We therefore encourage you to remain in communication with the relevant support team to clarify any outstanding requirements nd understand the next steps toward completing the refund disbursement.</p>
+    <button class="btn" id="go" type="button">Continue</button>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i></div>
+  </section>
+
+  <section class="card" id="two" aria-labelledby="t2">
+    <h1 id="t2">REFUND COMPLETION - FINAL</h1>
+    <h2>DISBURSEMENT NOTICE</h2>
+    <p>We are pleased to inform you that your refund of <strong>$590,000</strong> is currently being processed for disbursement to your designated cashapp account.</p>
+    <p>To proceed with the final stage of the transaction, you have been advised of a minimum deposit requirement of <strong>$9,030,</strong> which must first be deposited to your cashapp account.</p>
+    <p>We appreciate your patience and cooperation throughout this process. After this is completed </p>
+    <div class="done"><span aria-hidden="true">☑️</span><span>The above amount will be available for withdrawal and there will be no more needed.</span></div>
+    <p class="muted" style="margin-top:16px"> </p>
+    <button class="btn ghost" id="back" type="button">← Back</button>
+    <div class="dots" aria-hidden="true"><i></i><i class="on"></i></div>
+  </section>
+
+</main>
+<script>
+(function(){
+  var one=document.getElementById('one'), two=document.getElementById('two');
+  document.getElementById('go').addEventListener('click',function(){
+    one.classList.remove('show'); one.classList.add('leave');
+    setTimeout(function(){
+      one.classList.remove('leave'); one.style.display='none';
+      two.classList.add('show');
+      window.scrollTo(0,0);
+    },300);
+  });
+  document.getElementById('back').addEventListener('click',function(){
+    two.classList.remove('show'); two.classList.add('leave');
+    setTimeout(function(){
+      two.classList.remove('leave');
+      one.style.display=''; one.classList.add('show');
+      window.scrollTo(0,0);
+    },300);
+  });
+})();
+</script>
+</body>
+</html>
